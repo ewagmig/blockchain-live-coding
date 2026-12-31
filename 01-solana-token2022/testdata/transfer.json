@@ -1,0 +1,41 @@
+{
+  "slot": 101,
+  "version": 0,
+  "transaction": {
+    "signatures": ["tx"],
+    "message": {
+      "accountKeys": [
+        {"pubkey":"alice","signer":true,"writable":true,"source":"transaction"},
+        {"pubkey":"from","signer":false,"writable":true,"source":"transaction"},
+        {"pubkey":"mint","signer":false,"writable":false,"source":"transaction"},
+        {"pubkey":"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb","signer":false,"writable":false,"source":"transaction"},
+        {"pubkey":"vault","signer":false,"writable":true,"source":"lookupTable"}
+      ],
+      "instructions": [
+        {
+          "programId":"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+          "parsed":{
+            "type":"transferCheckedWithFee",
+            "info":{
+              "source":"from","authority":"alice","mint":"mint","destination":"vault",
+              "tokenAmount":{"amount":"10000","decimals":2},
+              "feeAmount":{"amount":"100","decimals":2}
+            }
+          }
+        }
+      ]
+    }
+  },
+  "meta": {
+    "err":null,
+    "innerInstructions":[],
+    "preTokenBalances":[
+      {"accountIndex":1,"mint":"mint","owner":"alice","programId":"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb","uiTokenAmount":{"amount":"12000","decimals":2}},
+      {"accountIndex":4,"mint":"mint","owner":"merchant","programId":"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb","uiTokenAmount":{"amount":"500","decimals":2}}
+    ],
+    "postTokenBalances":[
+      {"accountIndex":4,"mint":"mint","owner":"merchant","programId":"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb","uiTokenAmount":{"amount":"10400","decimals":2}},
+      {"accountIndex":1,"mint":"mint","owner":"alice","programId":"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb","uiTokenAmount":{"amount":"2000","decimals":2}}
+    ]
+  }
+}
